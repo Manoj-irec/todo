@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  todo-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: todo-app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./todos.json:/app/todos.json
+      - ./users.json:/app/users.json
+      - ./sessions.json:/app/sessions.json
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - todo-network
+
+networks:
+  todo-network:
+    driver: bridge
